@@ -1,0 +1,122 @@
+{
+  "issues": [
+    {
+      "id": "ISSUE-001",
+      "title": "Fix null reference in getUser",
+      "description": "Check userId before using - potential null reference exception",
+      "file": "controllers/userController.js",
+      "status": "resolved",
+      "severity": "high",
+      "created_at": "2026-04-28T00:00:00Z",
+      "fixed_at": "2026-04-28T15:30:00Z",
+      "fix": "Added null check for userId with proper response handling"
+    },
+    {
+      "id": "ISSUE-002",
+      "title": "Add response for null user",
+      "description": "Should return error response when userId is null",
+      "file": "controllers/userController.js",
+      "status": "resolved",
+      "severity": "high",
+      "created_at": "2026-04-28T00:00:00Z",
+      "fixed_at": "2026-04-28T15:30:00Z",
+      "fix": "Added console.log and error handling for null userId"
+    },
+    {
+      "id": "ISSUE-003",
+      "title": "String formatting issue",
+      "description": "Missing quotes around string literal in response",
+      "file": "controllers/userController.js",
+      "status": "resolved",
+      "severity": "medium",
+      "created_at": "2026-04-28T00:00:00Z",
+      "fixed_at": "2026-04-28T15:30:00Z",
+      "fix": "Added quotes around name property value"
+    },
+    {
+      "id": "ISSUE-004",
+      "title": "Check error handling in server.js",
+      "description": "Verify error handling in /fix endpoint",
+      "file": "server.js",
+      "status": "resolved",
+      "severity": "medium",
+      "created_at": "2026-04-29T00:00:00Z",
+      "fixed_at": "2026-04-29T13:32:14.848465Z",
+      "fix": "Fixed axios endpoint port from 8000 to 3000"
+    },
+    {
+      "id": "ISSUE-005",
+      "title": "Missing error response for null userId",
+      "description": "getUser only logs null userId but doesn't return error - function continues with null value. Should return 400 status.",
+      "file": "controllers/userController.js",
+      "status": "open",
+      "severity": "high",
+      "created_at": "2026-04-29T14:00:00Z",
+      "fixed_at": null,
+      "fix": null
+    },
+    {
+      "id": "ISSUE-006",
+      "title": "Use strict equality operator",
+      "description": "Using loose equality == instead of strict === can cause unexpected type coercion bugs",
+      "file": "controllers/userController.js",
+      "status": "open",
+      "severity": "medium",
+      "created_at": "2026-04-29T14:00:00Z",
+      "fixed_at": null,
+      "fix": null
+    },
+  {
+    "id": "ISSUE-003",
+    "title": "Missing return statement after error response",
+    "description": "The getUser function sends a 400 error response for null userId but doesn't return. Function continues executing and sends JSON response with null userId. This causes 'Cannot set headers after they are sent to the client' error.",
+    "file": "controllers/userController.js",
+    "status": "open",
+    "severity": "critical",
+    "created_at": "2026-04-29T14:00:00Z",
+    "fixed_at": null,
+    "fix": "Add return statement: return res.status(400).send('User ID required');"
+  },
+  {
+    "id": "ISSUE-004",
+    "title": "Function accepts null userId and returns invalid data",
+    "description": "Even when userId is null, the function returns { id: null, name: 'Ankur' }. Should validate userId before processing and reject invalid requests.",
+    "file": "controllers/userController.js",
+    "status": "open",
+    "severity": "high",
+    "created_at": "2026-04-29T14:15:00Z",
+    "fixed_at": null,
+    "fix": "Return early from error check. Ensure only valid userIds proceed to response."
+  },
+  {
+    "id": "ISSUE-005",
+    "title": "Hardcoded user name instead of database lookup",
+    "description": "The getUser controller returns hardcoded name 'Ankur' regardless of userId. Should query database or user service to fetch actual user data.",
+    "file": "controllers/userController.js",
+    "status": "open",
+    "severity": "medium",
+    "created_at": "2026-04-29T14:30:00Z",
+    "fixed_at": null,
+    "fix": "Implement database query or service call to fetch user by userId"
+  },
+  {
+    "id": "ISSUE-006",
+    "title": "No input validation on userId parameter",
+    "description": "userId parameter is not validated for format, length, or type. Could accept invalid values like empty strings or non-numeric IDs.",
+    "file": "controllers/userController.js",
+    "status": "open",
+    "severity": "medium",
+    "created_at": "2026-04-29T14:45:00Z",
+    "fixed_at": null,
+    "fix": "Add validation: check for non-empty, numeric format, or expected pattern"
+  }
+
+  ],
+  "metadata": {
+    "total_issues": 6,
+    "open_issues": 2,
+    "resolved_issues": 4,
+    "last_updated": "2026-04-29T14:00:00Z",
+    "project_path": "C:\\Users\\node-app"
+  }
+}

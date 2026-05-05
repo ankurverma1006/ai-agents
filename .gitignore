@@ -1,0 +1,45 @@
+# Secrets
+.env
+*.env
+config.json
+
+# Virtual env
+venv/
+.env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+logs/
+
+# Models
+*.pt
+*.pth
+*.pkl
+*.h5
+
+# Vector DB / embeddings
+faiss_index/
+vector_store/
+embeddings/
+
+# Database
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data
+data/
+uploads/
